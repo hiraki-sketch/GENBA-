@@ -291,11 +291,13 @@ export function IncidentReport({ user, selectedShift, onNavigate }: IncidentRepo
                       >
                         {photoUris.map((uri) => (
                           <View key={uri} className="relative">
-                            <Image
-                              source={{ uri }}
-                              style={{ width: 96, height: 96, borderRadius: 8 }}
-                              contentFit="cover"
-                            />
+                            <Pressable onPress={() => setPreviewUri(uri)}>
+                              <Image
+                                source={{ uri }}
+                                style={{ width: 96, height: 96, borderRadius: 8 }}
+                                contentFit="cover"
+                              />
+                            </Pressable>
                             <Pressable
                               onPress={() => removePhoto(uri)}
                               className="absolute -top-2 -right-2 bg-black/70 rounded-full p-1"

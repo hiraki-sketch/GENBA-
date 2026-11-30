@@ -4,6 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import type { ScheduleData, ShiftData, ShiftType } from '../src/hooks/useScheduleTypes';
 import { useWorkScheduleManagement } from '../src/hooks/useWorkScheduleManagement';
 import type { Shift, User } from '../types';
+import { DepartmentSchedulePhotos } from './DepartmentSchedulePhotos';
 import { ScheduleCalendar } from './ScheduleCalendar';
 import { ShiftSelector } from './ShiftSelector';
 import { AppHeader } from './ui/app-header';
@@ -58,6 +59,7 @@ export function WorkSchedule({ user, selectedShift, onNavigate }: WorkSchedulePr
   const [preferredShift, setPreferredShift] = useState<ShiftType>(defaultShift);
   const { state, data, actions, query } = useWorkScheduleManagement(user, selectedShift);
   const currentUserId = user.id;
+  const [viewMode, setViewMode] = useState<'personal' | 'department'>('personal');
 
   const scheduleData = useMemo<ScheduleData>(() => {
     const year = state.currentMonth.getFullYear();
@@ -142,6 +144,29 @@ export function WorkSchedule({ user, selectedShift, onNavigate }: WorkSchedulePr
         onBack={() => onNavigate('index')}
       />
 
+      <View className="flex-row mx-4 mt-3 p-1 bg-gray-200 rounded-xl">
+        {(
+          [
+            { key: 'personal', label: '個人勤務' },
+            { key: 'department', label: '全体勤務' },
+          ] as const
+        ).map((tab) => {
+          const active = viewMode === tab.key;
+          return (
+            <Pressable
+              key={tab.key}
+              onPress={() => setViewMode(tab.key)}
+              className={`flex-1 items-center py-2 rounded-lg ${active ? 'bg-white' : ''}`}
+            >
+              <Text className={`font-bold ${active ? 'text-blue-600' : 'text-gray-600'}`}>
+                {tab.label}
+              </Text>
+            </Pressable>
+          );
+        })}
+      </View>
+
+      {viewMode === 'personal' ? (
       <ScrollView className="flex-1" contentContainerStyle={{ padding: 16, gap: 12 }}>
         <View className="bg-white rounded-xl border border-gray-200 p-3">
           <Text className="text-sm font-bold text-gray-700">登録する勤務帯</Text>
@@ -169,6 +194,11 @@ export function WorkSchedule({ user, selectedShift, onNavigate }: WorkSchedulePr
           />
         </View>
       </ScrollView>
+      ) : (
+        <ScrollView className="flex-1" contentContainerStyle={{ padding: 16 }}>
+          <DepartmentSchedulePhotos user={user} />
+        </ScrollView>
+      )}
     </SafeAreaView>
   );
 }

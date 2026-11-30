@@ -6,7 +6,7 @@ export default {
     name: "GENBA",
     // EAS の projectId に紐づく Expo プロジェクト slug と完全一致（大文字小文字含む）
     slug: "Shift-chat",
-    version: "1.0.0",
+    version: "1.0.1",
     orientation: "portrait",
     icon: "./assets/images/logo.png",
     scheme: "genba",
@@ -20,7 +20,7 @@ export default {
         CFBundleDisplayName: "GENBA",
         ITSAppUsesNonExemptEncryption: false,
         NSCameraUsageDescription: "異常報告用の写真撮影に使用します",
-        NSPhotoLibraryUsageDescription: "異常報告用の画像選択に使用します",
+        NSPhotoLibraryUsageDescription: "異常報告・全体勤務表の写真選択に使用します",
       },
     },
     // package は ios.bundleIdentifier と揃える（ストア・既存インストールの連続性のため）

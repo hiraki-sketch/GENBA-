@@ -1,6 +1,7 @@
-import { Image } from "expo-image";
 import { X } from "lucide-react-native";
-import { Modal, Pressable, View } from "react-native";
+import { Modal, Pressable } from "react-native";
+import { GestureHandlerRootView } from "react-native-gesture-handler";
+import { ZoomableImage } from "./ZoomableImage";
 
 type ImageViewProps = {
   uri: string | null;
@@ -10,17 +11,18 @@ type ImageViewProps = {
 export function ImageView({ uri, onClose }: ImageViewProps) {
   return (
     <Modal visible={Boolean(uri)} transparent animationType="fade" onRequestClose={onClose}>
-      <View className="flex-1 bg-black">
+      {/* Modal 内でジェスチャを使うため GestureHandlerRootView が必要 */}
+      <GestureHandlerRootView
+        style={{ flex: 1, backgroundColor: "#000000", justifyContent: "center" }}
+      >
         <Pressable
           onPress={onClose}
           className="absolute right-4 top-14 z-10 rounded-full bg-white/20 p-2"
         >
           <X size={22} color="#fff" />
         </Pressable>
-        {uri ? (
-          <Image source={{ uri }} style={{ flex: 1 }} contentFit="contain" />
-        ) : null}
-      </View>
+        {uri ? <ZoomableImage key={uri} uri={uri} /> : null}
+      </GestureHandlerRootView>
     </Modal>
   );
 }
